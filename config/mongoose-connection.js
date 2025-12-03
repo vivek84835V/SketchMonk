@@ -1,10 +1,12 @@
 const mongoose = require("mongoose");
+const config = require("config");
+const dbgr = require("debug")("development:mongoose");
 
 mongoose
-  .connect("mongodb://localhost/SketchMonk")
+  .connect(`${config.get("MONGODB_URI")}/SketchMonk`)
   .then(() => {
-    console.log("Connected");
+    dbgr("Connected");
   })
   .catch((err) => {
-    console.log(err);
+    dbgr(err);
   });
