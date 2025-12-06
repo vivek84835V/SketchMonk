@@ -4,15 +4,14 @@ const userSchema = mongoose.Schema({
   fullname: String,
   email: String,
   password: String,
-  isadmin: Boolean,
   contact: Number,
   Profilepic: String,
   cart: {
-    type: String,
+    type: Array,
     default: [],
   },
   order: {
-    type: String,
+    type: Array,
     default: [],
   },
 });
