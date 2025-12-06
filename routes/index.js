@@ -1,10 +1,10 @@
 const express = require("express");
 const router = express.Router();
-const islogedin = require("../controller/ProtectedRoutes");
+const islogedin = require("../middleware/ProtectedRoutes");
 
 router.get("/", (req, res) => {
   let error = req.flash("error");
-  res.render("index",{error});
+  res.render("index", { error });
 });
 
 router.get("/home", islogedin, (req, res) => {
