@@ -20,7 +20,8 @@ const register = async function (req, res) {
           });
 
           generateToken(usercreated, res);
-          res.redirect("/");
+          // res.redirect("/");
+          res.send("Registration Successfull", usercreated);
         }
       });
     });
@@ -41,7 +42,8 @@ const login = async function (req, res) {
     bcrypt.compare(password, user.password, (err, result) => {
       if (result) {
         generateToken(user, res);
-        res.redirect("/home");
+        // res.redirect("/home");
+        res.send("Login Successfull", user);
       } else {
         req.flash("error", "Email or Password incorrect");
         return res.redirect("/");
@@ -54,7 +56,8 @@ const login = async function (req, res) {
 
 const logout = async function (req, res) {
   res.cookie("Token", "");
-  res.redirect("/");
+  // res.redirect("/");
+  res.send("Logout Successfull");
 };
 
 module.exports = { register, login, logout };

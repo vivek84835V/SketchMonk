@@ -24,7 +24,7 @@ app.use(
     secret: process.env.SS_KEY,
     resave: false,
     saveUninitialized: true,
-  })
+  }),
 );
 
 app.use(flash());
