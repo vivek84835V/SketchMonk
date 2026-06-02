@@ -1,6 +1,7 @@
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const path = require("path");
+const cors = require("cors");
 require("dotenv").config();
 
 const usermodel = require("./models/users-model");
@@ -15,6 +16,13 @@ const session = require("express-session");
 const mongodb = require("./config/mongoose-connection");
 
 const app = express();
+
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

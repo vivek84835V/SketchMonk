@@ -2,34 +2,31 @@ const express = require("express");
 const router = express.Router();
 const upload = require("../config/multer-config");
 const productmodel = require("../models/products-model");
-const islogedin = require("../middleware/ProtectedRoutes");
+const {
+  islogedin,
+  isownerlogedin,
+  getData,
+} = require("../middleware/ProtectedRoutes");
+const ownerModel = require("../models/owner-model");
+const { CreateProduct } = require("../controller/ProductController");
 
-router.post("/create", upload.single("image"), async (req, res) => {
-  try {
-    let { name, price, discount, bgcolor, panelcolor, textcolor, image } =
-      req.body;
 
-    const products = await productmodel.create({
-      name,
-      price,
-      discount,
-      bgcolor,
-      panelcolor,
-      textcolor,
-      image: req.file.buffer,
-    });
 
-    req.flash("success", "Product Successfully Created");
-    res.send(products);
-    // res.redirect("/owner/admin");
-  } catch (err) {
-    res.send(err.message);
-  }
-});
+router.post(
+  "/create",
+  getData,
+  isownerlogedin,
+  upload.single("image"),
+  CreateProduct,
+);
 
-router.get("/", islogedin, async (req, res) => {
+router.get("/", getData, islogedin, async (req, res) => {
   const product = await productmodel.find();
-  res.send(product);
+  if (!product) {
+    return res.status(401).json({ message: "there is not Product Found" });
+  } else {
+    res.status(200).json({ product });
+  }
 });
 
 module.exports = router;
